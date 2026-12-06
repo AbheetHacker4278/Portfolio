@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me — Abheet Seth | Academic Archive &amp; Honors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Italiana&family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0D1B14;
+      --bg-secondary: #192E22;
+      --text-primary: #EDE5D3;
+      --text-muted: #7A9A84;
+      --accent-1: #DE7B25;
+      --accent-2: #3E8A70;
+      --surface-light: #EDE5D3;
+      --text-dark: #0D1B14;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 3px; }
+
+    /* ── NAV (MINIMAL ANIMATED FLOATING CAPSULE) ─────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 16px; left: 6vw; right: 6vw;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 26px;
+      background: rgba(13, 27, 20, 0.78);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(237, 229, 211, 0.14);
+      border-radius: 999px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+    }
+    .nav-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Italiana', serif;
+      font-weight: 400;
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: opacity 260ms ease;
+    }
+    .nav-logo:hover { opacity: 0.85; }
+    .nav-logo-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 10px rgba(222, 123, 37, 0.75);
+      animation: navDotPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes navDotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.35); opacity: 0.5; }
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      align-items: center;
+    }
+    .nav-links a {
+      position: relative;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(237, 229, 211, 0.68);
+      padding: 6px 0;
+      transition: color 260ms ease;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1px;
+      background: var(--accent-1);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--text-primary);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.is-active::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+    .nav-cta {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      border: 1px solid rgba(237, 229, 211, 0.28);
+      border-radius: 999px;
+      padding: 9px 22px;
+      transition: border-color 300ms ease, background 300ms ease, color 300ms ease, transform 240ms ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      border-color: var(--accent-1);
+      background: var(--accent-1);
+      color: var(--bg-primary);
+      transform: translateY(-1px);
+    }
+
+    /* ── ABOUT HERO ──────────────────────────────────────────────────────────── */
+    .about-hero {
+      padding: 148px 8vw 84px;
+      background: linear-gradient(to bottom, #16291E 0%, #0D1B14 100%);
+      border-bottom: 1px solid rgba(237, 229, 211, 0.08);
+    }
+    .cinema-rule {
+      width: 80px;
+      height: 2px;
+      background: var(--accent-1);
+      margin-bottom: 22px;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-style: italic;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      margin-bottom: 18px;
+    }
+    .about-h1 {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: clamp(48px, 6.2vw, 92px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 26px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 64px;
+      align-items: end;
+    }
+    .about-lead {
+      font-family: 'Italiana', serif;
+      font-size: clamp(24px, 2.3vw, 34px);
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+    .about-body {
+      font-weight: 300;
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+    .about-ledger {
+      border-left: 1px solid rgba(222, 123, 37, 0.35);
+      padding-left: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .ledger-cell span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-style: italic;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      margin-bottom: 6px;
+    }
+    .ledger-cell strong {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: var(--text-primary);
+    }
+
+    /* ── PHOTO GALLERY ARCHIVE ───────────────────────────────────────────────── */
+    .archive-section {
+      padding: 96px 8vw;
+      background: var(--bg-primary);
+      border-bottom: 1px solid rgba(237, 229, 211, 0.08);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(222, 123, 37, 0.28);
+    }
+    .section-h2 {
+      font-family: 'Italiana', serif;
+      font-weight: 400;
+      font-size: clamp(34px, 3.6vw, 54px);
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+    }
+
+    .photo-showcase {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+    .photo-column {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .photo-card {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(237, 229, 211, 0.12);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 280ms ease;
+    }
+    .photo-card:hover {
+      border-color: var(--accent-1);
+    }
+    .photo-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(237, 229, 211, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-style: italic;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--accent-1);
+    }
+    .photo-frame {
+      background: #08120D;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-stage-img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .photo-doc-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .photo-card:hover .photo-stage-img,
+    .photo-card:hover .photo-doc-img {
+      transform: scale(1.02);
+    }
+    .photo-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .photo-title {
+      font-family: 'Italiana', serif;
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    .photo-desc {
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 8px;
+    }
+    .meta-cell {
+      border-top: 1px solid rgba(222, 123, 37, 0.3);
+      padding-top: 10px;
+    }
+    .meta-cell span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .meta-cell strong {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .inspect-btn {
+      align-self: flex-start;
+      padding: 11px 22px;
+      background: var(--accent-1);
+      color: var(--bg-primary);
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: background 260ms ease;
+    }
+    .inspect-btn:hover {
+      background: #c06818;
+    }
+
+    /* ── EDUCATION & HONORS ──────────────────────────────────────────────────── */
+    .honors-section {
+      padding: 96px 8vw;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid rgba(237, 229, 211, 0.08);
+    }
+    .honors-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .honor-card {
+      background: var(--bg-primary);
+      border: 1px solid rgba(237, 229, 211, 0.12);
+      padding: 34px;
+    }
+    .honor-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-style: italic;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--accent-1);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .honor-title {
+      font-family: 'Bodoni Moda', serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .honor-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent-2);
+      margin-bottom: 14px;
+    }
+    .honor-desc {
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    /* ── LIGHTBOX MODAL ──────────────────────────────────────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(13, 27, 20, 0.96);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 8vw;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-style: italic;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent-1);
+    }
+    .lightbox-close {
+      padding: 10px 20px;
+      background: var(--accent-1);
+      color: var(--bg-primary);
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .lightbox-frame {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+    .lightbox-frame img {
+      max-height: 74vh;
+      max-width: 92%;
+      border: 1px solid rgba(222, 123, 37, 0.5);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-primary);
+      border-top: 1px solid var(--accent-1);
+      padding: 80px 8vw 64px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 2fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .footer-wordmark {
+      font-family: 'Italiana', serif;
+      font-weight: 400;
+      font-size: clamp(36px, 3.6vw, 54px);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: nowrap;
+      margin-bottom: 22px;
+      user-select: none;
+    }
+    .wordmark-char {
+      display: inline-block;
+      color: rgba(237, 229, 211, 0.22);
+      -webkit-text-stroke: 1.2px rgba(237, 229, 211, 0.24);
+      paint-order: stroke fill;
+      cursor: default;
+      transition:
+        color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        -webkit-text-stroke-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        text-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 260ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .wordmark-char:hover {
+      color: rgba(13, 27, 20, 0.72);
+      -webkit-text-stroke-color: #DE7B25;
+      text-shadow:
+        0 0 8px rgba(222, 123, 37, 0.95),
+        0 0 20px rgba(222, 123, 37, 0.65),
+        0 0 36px rgba(237, 229, 211, 0.3);
+      filter: drop-shadow(0 0 10px rgba(222, 123, 37, 0.6));
+      transform: translateY(-2px);
+    }
+    .wordmark-space {
+      display: inline-block;
+      width: 0.28em;
+    }
+    .footer-tagline {
+      font-weight: 300;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(237, 229, 211, 0.52);
+      margin-bottom: 14px;
+    }
+    .footer-copyright {
+      font-family: 'JetBrains Mono', monospace;
+      font-style: italic;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(237, 229, 211, 0.28);
+    }
+    .footer-col-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-style: italic;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-1);
+      margin-bottom: 22px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 11px; }
+    .footer-links a {
+      font-weight: 300;
+      font-size: 14px;
+      color: rgba(237, 229, 211, 0.55);
+      transition: color 260ms ease;
+    }
+    .footer-links a:hover { color: var(--text-primary); }
+    .footer-cta-box {
+      border: 1px solid var(--accent-1);
+      padding: 36px 32px;
+    }
+    .footer-cta-headline {
+      font-family: 'Italiana', serif;
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+    .footer-cta-body {
+      font-weight: 300;
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: rgba(237, 229, 211, 0.58);
+      margin-bottom: 24px;
+    }
+    .footer-cta-btn {
+      display: inline-block;
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bg-primary);
+      background: var(--accent-1);
+      padding: 13px 24px;
+    }
+    .footer-cta-btn:hover { background: #c06818; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      nav { padding: 16px 6vw; }
+      .about-hero { padding: 120px 6vw 64px; }
+      .about-grid, .photo-showcase, .honors-grid, footer { grid-template-columns: 1fr; }
+      .about-ledger { border-left: none; border-top: 1px solid rgba(222, 123, 37, 0.35); padding-left: 0; padding-top: 28px; }
+      .archive-section, .honors-section { padding: 72px 6vw; }
+      .meta-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav aria-label="Main navigation">
+    <a class="nav-logo" href="index.html">
+      <span class="nav-logo-dot" aria-hidden="true"></span>
+      <span>Portfolio</span>
+    </a>
+    <div class="nav-links" role="list">
+      <a href="index.html#works" role="listitem">Works</a>
+      <a href="index.html#proof" role="listitem">Credentials</a>
+      <a href="index.html#stack" role="listitem">Stack</a>
+      <a href="about.html" class="is-active" role="listitem">About Me</a>
+    </div>
+    <a href="index.html#contact" class="nav-cta">Contact</a>
+  </nav>
+
+  <!-- ABOUT ME HERO -->
+  <header class="about-hero">
+    <div class="cinema-rule" aria-hidden="true"></div>
+    <p class="eyebrow">// About Me &amp; Official Academic Archive</p>
+    <h1 class="about-h1">Abheet Seth.</h1>
+
+    <div class="about-grid">
+      <div>
+        <p class="about-lead">
+          Computer Science &amp; Engineering graduate combining Full-Stack MERN Development, Cyber Security, and Deep Learning.
+        </p>
+        <p class="about-body">
+          Graduated on 3 October 2026 from Vellore Institute of Technology (VIT), Bhopal with a B.Tech. in Computer Science and Engineering (Cyber Security &amp; Digital Forensics) and an 8.94 CGPA. Alongside building production MERN and SaaS applications, I specialize in digital forensics, deep learning security models, and core computer science fundamentals—DSA, Operating Systems, Computer Networks, DBMS, and Theory of Computation.
+        </p>
+      </div>
+
+      <div class="about-ledger">
+        <div class="ledger-cell"><span>GRADUATED</span><strong>03 Oct 2026</strong></div>
+        <div class="ledger-cell"><span>CGPA</span><strong>8.94 / 10</strong></div>
+        <div class="ledger-cell"><span>REG NO</span><strong>22BCY10162</strong></div>
+        <div class="ledger-cell"><span>DEGREE SL NO</span><strong>111122</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- OFFICIAL ACADEMIC ARCHIVE PHOTOS -->
+  <section class="archive-section" id="archive" aria-labelledby="archive-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" style="margin-bottom: 10px;">// 7th Annual Convocation &amp; Degree</p>
+        <h2 class="section-h2" id="archive-title">Convocation &amp; Degree Gallery</h2>
+      </div>
+      <a href="index.html" class="nav-cta">← Back to Portfolio Home</a>
+    </div>
+
+    <div class="photo-showcase">
+      <!-- Photo 1: Convocation Stage -->
+      <article class="photo-card">
+        <div class="photo-bar">
+          <span>ARCHIVE // 01 — CONVOCATION STAGE</span>
+          <span>03 OCT 2026</span>
+        </div>
+        <div class="photo-frame">
+          <img class="photo-stage-img" src="./NMPF5834.JPG" decoding="async" alt="7th Annual Convocation Ceremony at VIT Bhopal University">
+        </div>
+        <div class="photo-body">
+          <div>
+            <h3 class="photo-title">7th Annual Convocation Ceremony — VIT Bhopal University</h3>
+            <p class="photo-desc">Conferral of the Bachelor of Technology degree in Computer Science &amp; Engineering (Cyber Security &amp; Digital Forensics) at the Convocation Hall, VIT Bhopal University.</p>
+          </div>
+          <div class="meta-grid">
+            <div class="meta-cell"><span>EVENT</span><strong>7th Convocation</strong></div>
+            <div class="meta-cell"><span>DATE</span><strong>03.10.2026</strong></div>
+            <div class="meta-cell"><span>VENUE</span><strong>Convocation Hall</strong></div>
+            <div class="meta-cell"><span>CGPA</span><strong>8.94 / 10</strong></div>
+            <div class="meta-cell"><span>REG NO</span><strong>22BCY10162</strong></div>
+            <div class="meta-cell"><span>SPECIALIZATION</span><strong>Cyber Security</strong></div>
+          </div>
+          <button type="button" class="inspect-btn js-open-lightbox" data-src="./NMPF5834.JPG" data-code="ARCHIVE // 01 — CONVOCATION STAGE" data-caption="7th Annual Convocation Ceremony — VIT Bhopal University">Enlarge Photo →</button>
+        </div>
+      </article>
+
+      <!-- Photos 2 & 3 -->
+      <div class="photo-column">
+        <article class="photo-card">
+          <div class="photo-bar">
+            <span>ARCHIVE // 02 — DEGREE CERTIFICATE</span>
+            <span>SL NO: 111122</span>
+          </div>
+          <div class="photo-frame">
+            <img class="photo-doc-img" src="./20261007_161740.jpg" decoding="async" alt="Official B.Tech. Degree Certificate with CGPA 8.94">
+          </div>
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Official B.Tech. Degree Certificate (CGPA: 8.94)</h3>
+              <p class="photo-desc">Certified by the Board of Management, VIT Bhopal University · Reg No: 22BCY10162 · Examination April 2026 · Dated: 11-Sep-2026.</p>
+            </div>
+            <button type="button" class="inspect-btn js-open-lightbox" data-src="./20261007_161740.jpg" data-code="ARCHIVE // 02 — DEGREE CERTIFICATE" data-caption="Official B.Tech. Degree Certificate (CGPA: 8.94)">Enlarge Photo →</button>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-bar">
+            <span>ARCHIVE // 03 — ACADEMIC REGALIA</span>
+            <span>22BCY10162</span>
+          </div>
+          <div class="photo-frame">
+            <img class="photo-doc-img" src="./image.png" decoding="async" alt="Convocation Stole and Official Degree Portfolio">
+          </div>
+          <div class="photo-body">
+            <div>
+              <h3 class="photo-title">Convocation Stole &amp; Official Degree Portfolio</h3>
+              <p class="photo-desc">Official VIT Bhopal University convocation regalia and embossed degree folder issued to Abheet Seth (22BCY10162).</p>
+            </div>
+            <button type="button" class="inspect-btn js-open-lightbox" data-src="./image.png" data-code="ARCHIVE // 03 — ACADEMIC REGALIA" data-caption="Convocation Stole & Official Degree Portfolio">Enlarge Photo →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & HONORS -->
+  <section class="honors-section" id="honors" aria-labelledby="honors-title">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" style="margin-bottom: 10px;">// Credentials &amp; Vision</p>
+        <h2 class="section-h2" id="honors-title">Education &amp; Honors</h2>
+      </div>
+      <span class="eyebrow" style="margin-bottom: 0;">04 MILESTONES</span>
+    </div>
+
+    <div class="honors-grid">
+      <div class="honor-card">
+        <span class="honor-date">GRADUATED · 03 OCT 2026</span>
+        <h3 class="honor-title">B.Tech. in CSE (Cyber Security &amp; Digital Forensics)</h3>
+        <div class="honor-sub">Vellore Institute of Technology (VIT), Bhopal · CGPA: 8.94 / 10</div>
+        <p class="honor-desc">Graduated with distinction, specializing in digital forensics, network defense, cryptography, and core computer science engineering.</p>
+      </div>
+
+      <div class="honor-card">
+        <span class="honor-date">OPEN SOURCE · 2024</span>
+        <h3 class="honor-title">GirlScript Summer of Code (GSSoC '24)</h3>
+        <div class="honor-sub">Ranked within Top 950 Participants</div>
+        <p class="honor-desc">Contributed production code to open-source software projects, collaborating with distributed teams via Git and GitHub.</p>
+      </div>
+
+      <div class="honor-card">
+        <span class="honor-date">CERTIFICATION · IIT KHARAGPUR</span>
+        <h3 class="honor-title">Foundation of Cyber Physical Systems</h3>
+        <div class="honor-sub">NPTEL Certification — IIT Kharagpur</div>
+        <p class="honor-desc">Studied embedded computation, real-time control loops, and security architectures in cyber-physical environments.</p>
+      </div>
+
+      <div class="honor-card">
+        <span class="honor-date">2026 &amp; BEYOND</span>
+        <h3 class="honor-title">Postgraduate (M.Tech) &amp; Engineering Focus</h3>
+        <div class="honor-sub">Advanced CS Research &amp; Product Engineering</div>
+        <p class="honor-desc">Focused on pursuing M.Tech programmes in Computer Science and competitive entrance examinations while engineering secure AI and SaaS applications.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" aria-label="Site footer">
+    <div>
+      <span class="footer-wordmark" aria-hidden="true"><span class="wordmark-char">A</span><span class="wordmark-char">b</span><span class="wordmark-char">h</span><span class="wordmark-char">e</span><span class="wordmark-char">e</span><span class="wordmark-char">t</span><span class="wordmark-space">&nbsp;</span><span class="wordmark-char">S</span><span class="wordmark-char">e</span><span class="wordmark-char">t</span><span class="wordmark-char">h</span></span>
+      <p class="footer-tagline">Engineering resilient software at the intersection of security and AI.</p>
+      <p class="footer-copyright">© 2026 Abheet Seth · B.Tech CSE '26 (VIT Bhopal) · Reg No: 22BCY10162</p>
+    </div>
+    <div>
+      <p class="footer-col-label">Portfolio</p>
+      <ul class="footer-links">
+        <li><a href="index.html">Home (Video Hero)</a></li>
+        <li><a href="index.html#works">Engineered Works</a></li>
+        <li><a href="index.html#proof">The Proof</a></li>
+        <li><a href="index.html#stack">Core Stack</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-label">Connect</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/AbheetHacker4278" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/abheet-seth-58533a251/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://x.com" target="_blank" rel="noopener">Twitter / X</a></li>
+        <li><a href="mailto:aseth9588@gmail.com">Email</a></li>
+      </ul>
+    </div>
+    <div class="footer-cta-box">
+      <p class="footer-cta-headline">Let's engineer something solid.</p>
+      <p class="footer-cta-body">Open to Software Engineering, Cyber Security, and AI roles as well as M.Tech research collaborations.</p>
+      <a href="mailto:aseth9588@gmail.com" class="footer-cta-btn">aseth9588@gmail.com →</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-bar">
+      <span id="lb-code">ARCHIVE // 01</span>
+      <button type="button" class="lightbox-close" id="lb-close">Close [ESC]</button>
+    </div>
+    <div class="lightbox-frame">
+      <img id="lb-img" src="./NMPF5834.JPG" decoding="async" alt="Archive Preview">
+    </div>
+    <div class="lightbox-bar">
+      <span id="lb-caption">7th Annual Convocation Ceremony — VIT Bhopal University</span>
+      <span>REG NO: 22BCY10162 · CGPA: 8.94</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCode = document.getElementById('lb-code');
+      const lbCap = document.getElementById('lb-caption');
+      const lbClose = document.getElementById('lb-close');
+
+      document.querySelectorAll('.js-open-lightbox').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lbImg.src = btn.dataset.src;
+          lbCode.textContent = btn.dataset.code;
+          lbCap.textContent = btn.dataset.caption;
+          lb.classList.add('is-open');
+          lb.setAttribute('aria-hidden', 'false');
+        });
+      });
+
+      function closeModal() {
+        lb.classList.remove('is-open');
+        lb.setAttribute('aria-hidden', 'true');
+      }
+      lbClose.addEventListener('click', closeModal);
+      lb.addEventListener('click', e => {
+        if (e.target === lb) closeModal();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && lb.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
